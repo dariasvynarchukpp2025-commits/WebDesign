@@ -1,0 +1,45 @@
+/* Tidyly — css/media.css (ЛР №10). Підключати ПІСЛЯ css/extras.css */
+
+/* Hero: рядок Typed.js */
+#typed-text { color: var(--green); }
+html.dark #typed-text { color: var(--gold); }
+.typed-cursor { color: var(--green-dark); }
+html.dark .typed-cursor { color: var(--gold); }
+
+/* Відгуки: Swiper */
+.reviews-wrap {
+  position: relative;
+  --swiper-theme-color: var(--green);
+  --swiper-pagination-bullet-inactive-color: var(--muted);
+  --swiper-pagination-bullet-inactive-opacity: .45;
+  --swiper-pagination-bullet-size: 10px;
+}
+html.dark .reviews-wrap { --swiper-theme-color: #6fdc97; }
+.reviews-swiper { padding: .5rem .25rem 3rem; } /* місце для тіней карток і пагінації */
+.reviews-swiper .swiper-slide { height: auto; }
+.reviews-swiper .card { height: 100%; align-content: start; }
+.review-head { display: flex; align-items: center; gap: .75rem; }
+.review-head h3 { font-size: 1.05rem; }
+.review-meta { color: var(--muted); font-size: .875rem; }
+.avatar {
+  flex-shrink: 0; display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  border-radius: 50%; background: var(--green); color: var(--white); font-weight: 800;
+}
+.reviews-prev, .reviews-next {
+  width: 2.75rem; height: 2.75rem; margin-top: 0; top: calc(50% - 2.4rem);
+  border: 1px solid var(--border); border-radius: 50%; background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.reviews-prev { left: 0; }
+.reviews-next { right: 0; }
+.reviews-prev::after, .reviews-next::after { font-size: 1.1rem; font-weight: 800; }
+.reviews-prev:hover, .reviews-next:hover { border-color: var(--green); }
+@media (min-width: 640px) { .reviews-wrap { padding-inline: 3.5rem; } }
+@media (max-width: 639px) { .reviews-prev, .reviews-next { display: none; } } /* на смартфоні — свайп і крапки */
+
+/* Галерея «До та після»: Fancybox */
+.ba figure a { display: block; cursor: zoom-in; }
+.ba figure img { transition: transform .4s ease, filter .4s ease; }
+.ba figure a:hover img, .ba figure a:focus-visible img { transform: scale(1.05); filter: brightness(1.05); }
+.ba figure a:focus-visible { outline-offset: -4px; }
+.ba figcaption { z-index: 1; }

@@ -37,8 +37,11 @@
       } } }
     };
   </script>
-  <link rel="stylesheet" href="css/style.css">
-     <link rel="stylesheet" href="css/extras.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
+    <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/extras.css">
+     <link rel="stylesheet" href="css/media.css">
 </head>
 <body>
   <a class="skip" href="#main">Перейти до вмісту</a>
@@ -98,6 +101,10 @@
           <p class="text-lg font-medium leading-relaxed text-slate-700 sm:text-xl dark:text-green-100">
             Професійний клінінг у Львові з матеріальною відповідальністю
           </p>
+          <p class="min-h-[3.5rem] text-xl font-bold sm:text-2xl">
+  <span id="typed-text" aria-hidden="true">Генеральне прибирання квартир і офісів</span>
+  <span class="sr-only">Генеральне прибирання, хімчистка меблів, еко-засоби Kiehl</span>
+</p>
           <div class="pt-4">
             <!-- Pick Element: точкове редагування CTA — hover, focus-visible, active; виправлено колір тексту при hover -->
             <a href="#calculator" class="inline-flex min-h-11 items-center justify-center rounded-full bg-gold px-8 py-3.5 font-bold text-slate-800 shadow-md transition duration-200 hover:bg-gold-dark hover:!text-slate-800 hover:shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-dark focus-visible:ring-offset-2 dark:focus-visible:ring-gold dark:focus-visible:ring-offset-night active:scale-95">
@@ -189,19 +196,39 @@
     <section class="section section--mint" id="results" aria-labelledby="res-title">
       <div class="container">
         <h2 id="res-title">До та після</h2>
-        <p class="lead">Подивіться, як змінюються простори після роботи наших клінерів.</p>
-        <div class="cards cards--wide">
-          <article class="card ba">
-            <h3>Генеральне прибирання кухні</h3>
-            <figure><img src="assets/images/kitchen-before.jpg" alt="Кухня до прибирання: жирні фасади та забруднена плита" width="400" height="300" loading="lazy"><figcaption>До</figcaption></figure>
-            <figure class="after"><img src="assets/images/kitchen-after.jpg" alt="Та сама кухня після прибирання: чисті фасади та сяюча плита" width="400" height="300" loading="lazy"><figcaption>Після</figcaption></figure>
-          </article>
-          <article class="card ba">
-            <h3>Хімчистка дивану</h3>
-            <figure><img src="assets/images/sofa-before.jpg" alt="Диван до хімчистки: плями на оббивці" width="400" height="300" loading="lazy"><figcaption>До</figcaption></figure>
-            <figure class="after"><img src="assets/images/sofa-after.jpg" alt="Диван після хімчистки: чиста світла оббивка" width="400" height="300" loading="lazy"><figcaption>Після</figcaption></figure>
-          </article>
-        </div>
+            <p class="lead">Подивіться, як змінюються простори після роботи наших клінерів. Натисніть на фото, щоб збільшити.</p>
+    <div class="cards cards--wide">
+      <article class="card ba">
+        <h3>Генеральне прибирання кухні</h3>
+        <figure>
+          <a href="assets/images/kitchen-before.jpg" data-fancybox="results" data-caption="Кухня до прибирання">
+            <img src="assets/images/kitchen-before.jpg" alt="Кухня до прибирання: жирні фасади та забруднена плита" width="400" height="300" loading="lazy">
+          </a>
+          <figcaption>До</figcaption>
+        </figure>
+        <figure class="after">
+          <a href="assets/images/kitchen-after.jpg" data-fancybox="results" data-caption="Кухня після прибирання">
+            <img src="assets/images/kitchen-after.jpg" alt="Та сама кухня після прибирання: чисті фасади та сяюча плита" width="400" height="300" loading="lazy">
+          </a>
+          <figcaption>Після</figcaption>
+        </figure>
+      </article>
+      <article class="card ba">
+        <h3>Хімчистка дивану</h3>
+        <figure>
+          <a href="assets/images/sofa-before.jpg" data-fancybox="results" data-caption="Диван до хімчистки">
+            <img src="assets/images/sofa-before.jpg" alt="Диван до хімчистки: плями на оббивці" width="400" height="300" loading="lazy">
+          </a>
+          <figcaption>До</figcaption>
+        </figure>
+        <figure class="after">
+          <a href="assets/images/sofa-after.jpg" data-fancybox="results" data-caption="Диван після хімчистки">
+            <img src="assets/images/sofa-after.jpg" alt="Диван після хімчистки: чиста світла оббивка" width="400" height="300" loading="lazy">
+          </a>
+          <figcaption>Після</figcaption>
+        </figure>
+      </article>
+    </div>
         <a class="btn btn--gold" href="#calculator">Розрахувати вартість</a>
       </div>
     </section>
@@ -209,23 +236,64 @@
     <section class="section" id="reviews" aria-labelledby="rev-title">
       <div class="container">
         <h2 id="rev-title">Відгуки клієнтів</h2>
-        <div class="cards">
-          <article class="card">
-            <h3>Олена К.</h3>
-            <p class="stars" role="img" aria-label="Оцінка 5 з 5">★★★★★</p>
-            <blockquote><p>Кухня після прибирання як нова. Приїхали вчасно, працювали акуратно.</p></blockquote>
-          </article>
-          <article class="card">
-            <h3>Андрій М.</h3>
-            <p class="stars" role="img" aria-label="Оцінка 5 з 5">★★★★★</p>
-            <blockquote><p>Диван після хімчистки як з магазину і без різкого запаху.</p></blockquote>
-          </article>
-          <article class="card">
-            <h3>Ірина Б.</h3>
-            <p class="stars" role="img" aria-label="Оцінка 5 з 5">★★★★★</p>
-            <blockquote><p>Прибирання офісу замовляємо пів року: стабільна якість і зручне бронювання.</p></blockquote>
-          </article>
+              <div class="reviews-wrap">
+        <div class="swiper reviews-swiper" aria-label="Слайдер відгуків клієнтів">
+          <div class="swiper-wrapper">
+
+            <div class="swiper-slide">
+              <article class="card">
+                <header class="review-head"><span class="avatar" aria-hidden="true">О</span><div><h3>Олена К.</h3><p class="review-meta">Генеральне прибирання, квартира</p></div></header>
+                <p class="stars" role="img" aria-label="Оцінка 5 з 5">★★★★★</p>
+                <blockquote><p>Кухня після прибирання як нова. Приїхали вчасно, працювали акуратно.</p></blockquote>
+              </article>
+            </div>
+
+            <div class="swiper-slide">
+              <article class="card">
+                <header class="review-head"><span class="avatar" aria-hidden="true">А</span><div><h3>Андрій М.</h3><p class="review-meta">Хімчистка дивану</p></div></header>
+                <p class="stars" role="img" aria-label="Оцінка 5 з 5">★★★★★</p>
+                <blockquote><p>Диван після хімчистки як з магазину і без різкого запаху.</p></blockquote>
+              </article>
+            </div>
+
+            <div class="swiper-slide">
+              <article class="card">
+                <header class="review-head"><span class="avatar" aria-hidden="true">І</span><div><h3>Ірина Б.</h3><p class="review-meta">Прибирання офісу</p></div></header>
+                <p class="stars" role="img" aria-label="Оцінка 5 з 5">★★★★★</p>
+                <blockquote><p>Прибирання офісу замовляємо пів року: стабільна якість і зручне бронювання.</p></blockquote>
+              </article>
+            </div>
+
+            <div class="swiper-slide">
+              <article class="card">
+                <header class="review-head"><span class="avatar" aria-hidden="true">М</span><div><h3>Марія Т.</h3><p class="review-meta">Підтримуюче прибирання</p></div></header>
+                <p class="stars" role="img" aria-label="Оцінка 5 з 5">★★★★★</p>
+                <blockquote><p>Клінери приходять раз на тиждень. З маленькою дитиною для нас важливі безпечні засоби, і тут це дотримано.</p></blockquote>
+              </article>
+            </div>
+
+            <div class="swiper-slide">
+              <article class="card">
+                <header class="review-head"><span class="avatar" aria-hidden="true">Б</span><div><h3>Богдан Л.</h3><p class="review-meta">Прибирання після ремонту</p></div></header>
+                <p class="stars" role="img" aria-label="Оцінка 5 з 5">★★★★★</p>
+                <blockquote><p>Після ремонту була будівельна пилюка всюди. Парогенератор і пилосос із HEPA зробили свою справу за один день.</p></blockquote>
+              </article>
+            </div>
+
+            <div class="swiper-slide">
+              <article class="card">
+                <header class="review-head"><span class="avatar" aria-hidden="true">С</span><div><h3>Соломія Р.</h3><p class="review-meta">Квартира, 2 кімнати</p></div></header>
+                <p class="stars" role="img" aria-label="Оцінка 5 з 5">★★★★★</p>
+                <blockquote><p>Вартість у калькуляторі збіглася з фінальною, без прихованих доплат. Передзвонили після завершення, як і обіцяли.</p></blockquote>
+              </article>
+            </div>
+
+          </div>
+          <div class="swiper-pagination"></div>
         </div>
+        <button class="swiper-button-prev reviews-prev" type="button" aria-label="Попередній відгук"></button>
+        <button class="swiper-button-next reviews-next" type="button" aria-label="Наступний відгук"></button>
+      </div>
       </div>
     </section>
 
@@ -512,7 +580,11 @@
       <p><a href="privacy.html" class="text-green-100 hover:underline">Політика конфіденційності</a> · <a href="offer.html" class="text-green-100 hover:underline">Публічна оферта</a></p>
     </div>
   </footer>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
   <script src="js/script.js" defer></script>
-     <script src="js/validation.js" defer></script>
+  <script src="js/validation.js" defer></script>
+  <script src="js/media.js" defer></script>
 </body>
 </html>
