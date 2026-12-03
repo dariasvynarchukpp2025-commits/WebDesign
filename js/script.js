@@ -72,12 +72,14 @@
     today.setHours(0, 0, 0, 0);
     date.min = toIso(today);
 
-    const update = () => {
+        const update = () => {
       const type = calc.querySelector('input[name="type"]:checked');
       const extras = [...calc.querySelectorAll('input[name="extras"]:checked')];
       const size = Number(area.value);
-      const total = size * RATE_PER_M2[type.value] +
+      const rate = type ? RATE_PER_M2[type.value] : undefined;
+      const total = size * rate +
         extras.reduce((sum, el) => sum + EXTRAS_PRICE[el.value], 0);
+      const valid = Number.isFinite(total) && size > 0;
 
       let when = 'Не обрано';
       if (date.value) {
@@ -87,11 +89,21 @@
       }
 
       setText('#area-out', size + ' м²');
-      setText('#sum-type', labelOf(type));
+      setText('#sum-type', type ? labelOf(type) : 'Не обрано');
       setText('#sum-area', size + ' м²');
       setText('#sum-extras', extras.length ? extras.map(labelOf).join(', ') : 'Не обрано');
       setText('#sum-when', when);
-      setText('#total', money(total));
+      setText('#total', valid ? money(total) : '—');
+      setText('#calc-hint', valid
+        ? 'Заповніть усі дані та натисніть «Розрахувати вартість».'
+        : 'Некоректні дані. Оновіть сторінку та оберіть параметри ще раз.');
+
+      if (!valid) {
+        calc.querySelector('#total-row').hidden = true;
+        calc.querySelector('#calc-hint').hidden = false;
+        calc.querySelector('#confirm-btn').disabled = true;
+      }
+      return valid;
     };
 
     calc.addEventListener('input', update);
